@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test';
-import { deliveryDetails, kadai, loafTin, owner, tawa } from '../support/test-data';
+import { customer, deliveryDetails, kadai, loafTin, owner, tawa } from '../support/test-data';
 import { test } from '../support/ui-fixtures';
 
 test.describe('Verified defects', { tag: '@known-bug' }, () => {
@@ -163,5 +163,27 @@ test.describe('Verified defects', { tag: '@known-bug' }, () => {
     const emptyCart = await shop.header.openCart();
     await expect(emptyCart.emptyHeading).toBeVisible();
     await expect(shop.header.cartLink).toHaveText(/^Cart\s*0$/);
+  });
+
+  test('KW-017: owner inventory is not available to signed-out visitors or customers', async ({ shop }) => {
+    await test.step('signed-out visitor opens /admin directly', async () => {
+      await shop.inventory.open();
+      await expect(shop.header.signInLink).toBeVisible();
+      await expect(shop.inventory.restockButtons).toHaveCount(0);
+    });
+    await test.step('customer opens /admin directly', async () => {
+      await shop.login.signIn(customer);
+      await shop.inventory.open();
+      await expect(shop.header.adminLink).toHaveCount(0);
+      await expect(shop.inventory.restockButtons).toHaveCount(0);
+    });
+  });
+
+  test('KW-018: review text is shown as plain text and cannot run script', async ({ page, shop }) => {
+    const payload = '<img src=x onerror="window.__kwInjected=true">';
+    await shop.product.open(kadai.id);
+    await shop.product.postReview(payload);
+    await expect(shop.product.reviewText(payload)).toBeVisible();
+    expect(await page.evaluate(() => (window as { __kwInjected?: boolean }).__kwInjected)).toBeUndefined();
   });
 });

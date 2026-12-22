@@ -11,6 +11,10 @@ export class InventoryPage {
     this.restockButtons = page.getByRole('button', { name: 'Restock', exact: true });
   }
 
+  async open() {
+    await this.page.goto('/admin', { waitUntil: 'networkidle' });
+  }
+
   private productRow(sku: string) {
     return this.productRows.filter({ hasText: sku });
   }

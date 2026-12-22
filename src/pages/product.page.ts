@@ -47,6 +47,10 @@ export class ProductPage {
     await this.page.getByRole('button', { name: 'Care and sizing guide', exact: true }).press('Enter');
   }
 
+  reviewText(text: string) {
+    return this.page.getByRole('main').getByText(text, { exact: true });
+  }
+
   async postReview(text: string) {
     await this.page.getByRole('textbox', { name: 'Write a review', exact: true }).fill(text);
     await this.page.getByRole('button', { name: 'Post review', exact: true }).click();
