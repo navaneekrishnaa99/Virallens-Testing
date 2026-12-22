@@ -7,7 +7,7 @@ This repository contains automated tests for the [Kettleworks practice shop](htt
 - **Basic accessibility, security and performance checks** use the same tools. They are deliberately simple so they are easy to explain.
 - A **spec** is a test file. An **assertion** is an `expect(...)` check that tells Playwright what should happen.
 
-The manual testing results are in [manual-testing/FINDINGS.md](./manual-testing/FINDINGS.md): 18 bugs (KW-001 to KW-018) and 9 enhancements (KWE-001 to KWE-009), each written as a ticket with steps, expected and actual results, and screenshots in [manual-testing/evidence/](./manual-testing/evidence/).
+Manual exploratory findings are tracked separately in GitHub Issues. This README focuses on the automated test suite.
 
 ## Get started
 
@@ -120,7 +120,7 @@ A **budget** is a simple pass/fail limit. These checks catch a severe slowdown; 
 
 ### [accessibility.spec.ts](./src/ui/accessibility.spec.ts) — four automated accessibility scans
 
-Each test opens a page (catalog, product, login, and checkout with an item in the cart) and runs [axe-core](https://github.com/dequelabs/axe-core), a widely used accessibility rules engine, for WCAG 2.1 level A and AA rules. A test fails only if axe reports a **serious** or **critical** violation. All four currently pass. The full axe result is attached to each test in the HTML report (`npm run report` → open a test → **Attachments**), including minor issues such as those logged as KWE-008 and KWE-009.
+Each test opens a page (catalog, product, login, and checkout with an item in the cart) and runs [axe-core](https://github.com/dequelabs/axe-core), a widely used accessibility rules engine, for WCAG 2.1 level A and AA rules. A test fails only if axe reports a **serious** or **critical** violation. All four currently pass. The full axe result is attached to each test in the HTML report (`npm run report` → open a test → **Attachments**), including minor issues.
 
 An automated scan finds only some accessibility problems. Keyboard use is checked separately in KW-009, and narrow-screen layout in KW-015.
 
@@ -149,16 +149,6 @@ Each test has an issue ID and asserts what the app **should** do. For example, K
 | KW-017 | Signed-out visitors and customers cannot use the owner's inventory by opening `/admin` directly. |
 | KW-018 | Review text is shown as plain text; HTML or script typed into a review does not run. |
 
-## Manual testing findings
-
-[manual-testing/FINDINGS.md](./manual-testing/FINDINGS.md) contains every manual finding as a ready-to-file ticket:
-
-- **Bugs KW-001 to KW-018.** Every bug also has an automated check above.
-- **Enhancements KWE-001 to KWE-009.** These cover usability, copy, mobile input, sign-in validation, review length and accessibility structure.
-- **Testing notes.** These cover browsers, performance (including Lighthouse scores), security and accessibility: what was checked, what passed, and what was out of scope.
-
-Screenshots are in [manual-testing/evidence/](./manual-testing/evidence/) and are linked from each ticket. The Lighthouse JSON reports are in [manual-testing/evidence/lighthouse/](./manual-testing/evidence/lighthouse/).
-
 ## How the repository is designed
 
 | Location | Responsibility |
@@ -168,7 +158,6 @@ Screenshots are in [manual-testing/evidence/](./manual-testing/evidence/) and ar
 | [src/pages/](./src/pages/) | Page objects for the catalog, product, account, cart, checkout, inventory and orders, plus the shared header component. |
 | [ui-fixtures.ts](./src/support/ui-fixtures.ts) | Gives each UI test a `shop` object with page objects that share that test's isolated Playwright page. |
 | [test-data.ts](./src/support/test-data.ts) | Shared seeded products, test accounts and sample delivery details. |
-| [manual-testing/](./manual-testing/) | Manual findings written as tickets, with screenshot evidence. |
 | [playwright.config.ts](./playwright.config.ts) | Test discovery, browser projects, base URL and reporting settings. |
 | [package.json](./package.json) | Dependencies and the named commands used above. |
 
