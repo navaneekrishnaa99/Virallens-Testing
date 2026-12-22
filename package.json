@@ -1,0 +1,20 @@
+{
+  "name": "kettleworks-qa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "UI and API tests for the Kettleworks practice shop",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "test": "playwright test --project=chromium --project=api --grep-invert @known-bug",
+    "test:ui": "playwright test --project=chromium --grep-invert @known-bug",
+    "test:api": "playwright test --project=api --grep-invert @known-bug",
+    "test:cross-browser": "playwright test --project=firefox --project=webkit --project=mobile",
+    "test:bugs": "playwright test --project=chromium --project=api --grep @known-bug",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/node": "^22.0.0",
+    "typescript": "latest"
+  }
+}
